@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, CheckCircle2, FileCheck2, Gauge, Download, Sparkles, Clock, Layers, MousePointerClick, FileDown, Menu, X, Play, ChevronLeft, ChevronRight, Home, FileText, LayoutGrid, Film } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, FileCheck2, Gauge, Download, Sparkles, Clock, Layers, MousePointerClick, FileDown, Menu, X, Play, ChevronLeft, ChevronRight, Home, FileText, LayoutGrid, Film, Scissors, ScanFace, Captions, ShieldCheck } from "lucide-react";
 import { TOOLS } from "./tools.js";
 
 const CV_URL = TOOLS.find((t) => t.id === "cv").url;
@@ -76,6 +76,86 @@ function MiniCv() {
         <div className="minicv-chips"><span>Figma</span><span>User Research</span><span>Design System</span></div>
       </div>
       <div className="minicv-scan" />
+    </div>
+  );
+}
+
+function ClipAvatar() {
+  return (
+    <svg viewBox="0 0 100 120" className="clip-avatar" aria-hidden="true">
+      <ellipse cx="50" cy="128" rx="46" ry="34" fill="#f4666f" />
+      <rect x="43" y="74" width="14" height="18" rx="4" fill="#E8B48F" />
+      <path d="M26 52a24 26 0 0 1 48 0" fill="none" stroke="#1f1d5c" strokeWidth="5" strokeLinecap="round" />
+      <ellipse cx="50" cy="56" rx="19" ry="22" fill="#F3C6A3" />
+      <path d="M30 48a21 16 0 0 1 40 0q-8-7-20-7t-20 7z" fill="#1f1d5c" />
+      <rect x="20" y="48" width="8" height="18" rx="4" fill="#1f1d5c" />
+      <rect x="72" y="48" width="8" height="18" rx="4" fill="#1f1d5c" />
+      <path d="M74 64q0 16-22 18" fill="none" stroke="#1f1d5c" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="51" cy="82" r="3.2" fill="#1f1d5c" />
+      <path d="M40 54q3-3 6 0M54 54q3-3 6 0" stroke="#1f1d5c" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <circle cx="43" cy="59" r="1.7" fill="#1f1d5c" /><circle cx="57" cy="59" r="1.7" fill="#1f1d5c" />
+      <ellipse className="clip-mouth" cx="50" cy="70" rx="4.2" ry="1.9" fill="#B8604A" />
+    </svg>
+  );
+}
+
+const CLIP_CAPTION = ["Ini", "momen", "yang", "bikin", "penonton", "berhenti", "scroll", "dan", "ikut", "menonton"];
+
+// Subtitle yang menyorot kata satu per satu (sama seperti di Clip Pro Maker).
+function ClipPhone() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return undefined;
+    const t = setInterval(() => setI((v) => (v + 1) % CLIP_CAPTION.length), 420);
+    return () => clearInterval(t);
+  }, []);
+  const start = Math.floor(i / 3) * 3;
+  const words = CLIP_CAPTION.slice(start, start + 3);
+  return (
+    <div className="mc-phone">
+      <div className="mc-notch" />
+      <p className="mc-title">PODCAST EP. 12</p>
+      <div className="mc-screen">
+        <span className="mc-score"><Sparkles size={9} /> Skor 94</span>
+        <ClipAvatar />
+        <p className="mc-sub">{words.map((w, k) => <span key={`${start}-${k}`} className={start + k === i ? "act" : ""}>{w}</span>)}</p>
+      </div>
+      <div className="mc-logo"><Scissors size={9} /> logo kamu</div>
+      <div className="mc-progress"><i style={{ width: `${((i + 1) / CLIP_CAPTION.length) * 100}%` }} /></div>
+    </div>
+  );
+}
+
+// Mock Clip Pro Maker preview (desktop window + phone) for the tool card.
+function MiniClip() {
+  const scores = [["94", 6], ["88", 27], ["91", 56], ["85", 80]];
+  return (
+    <div className="miniclip">
+      <div className="mc-glow" />
+      <div className="mc-win">
+        <div className="mc-bar">
+          <i /><i /><i />
+          <b>podcast-ep-12.mp4</b>
+          <small>16:9 · 48:12</small>
+        </div>
+        <div className="mc-video">
+          <span className="mc-orb a" /><span className="mc-orb b" />
+          <div className="mc-who"><ClipAvatar /></div>
+          <div className="mc-crop"><em>9:16</em></div>
+        </div>
+        <div className="mc-timeline">
+          <div className="mc-track">
+            <span className="mc-head" />
+            {scores.map(([s, x]) => <u key={s} style={{ left: `${x}%` }}>{s}</u>)}
+          </div>
+          <div className="mc-caption"><span>00:00</span><span>Momen terbaik ditandai otomatis</span></div>
+        </div>
+      </div>
+      <ClipPhone />
+      <span className="mc-chip c1"><ScanFace size={12} /> Bingkai ikut wajah</span>
+      <span className="mc-chip c2"><Captions size={12} /> Subtitle otomatis</span>
+      <span className="mc-chip c3"><ShieldCheck size={12} /> Diproses di komputermu</span>
     </div>
   );
 }
@@ -276,14 +356,19 @@ function ToolCard({ tool, featured }) {
         )}
         <span className="tool-go">Buka {tool.name} <ArrowUpRight size={17} /></span>
       </div>
-      {featured && <div className="tool-preview" aria-hidden="true"><MiniCv /></div>}
+      {featured && (
+        <div className={`tool-preview${tool.id === "clip" ? " clip" : ""}`} aria-hidden="true">
+          {tool.id === "clip" ? <MiniClip /> : <MiniCv />}
+        </div>
+      )}
     </a>
   );
 }
 
 function Tools() {
-  const live = TOOLS.filter((t) => t.status === "live");
-  const soon = TOOLS.filter((t) => t.status === "soon");
+  // Semua tools yang punya halaman (url) tampil sebagai kartu besar dengan preview.
+  const live = TOOLS.filter((t) => t.url);
+  const soon = TOOLS.filter((t) => !t.url);
   return (
     <section className="section" id="tools">
       <div className="wrap">
