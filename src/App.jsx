@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, CheckCircle2, FileCheck2, Gauge, Download, Sparkles, Clock, Layers, MousePointerClick, FileDown, Menu, X, Play, ChevronLeft, ChevronRight, Home, FileText, LayoutGrid, Film, Scissors, ScanFace, Captions, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, FileCheck2, Gauge, Download, Sparkles, Clock, Layers, MousePointerClick, FileDown, Menu, X, Play, ChevronLeft, ChevronRight, Home, FileText, LayoutGrid, Film, Scissors, ScanFace, Captions, ShieldCheck, Sun, Moon } from "lucide-react";
 import { TOOLS } from "./tools.js";
 
 const CV_URL = TOOLS.find((t) => t.id === "cv").url;
@@ -9,10 +9,27 @@ function Logo() {
   return (
     <a href="#top" className="logo" aria-label="ProMaker">
       <span className="logo-mark">
-        <svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M20 44V20h12a8 8 0 0 1 0 16H20" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M20 44V20h12a8 8 0 0 1 0 16H20" fill="none" stroke="#0b0d14" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </span>
       <span className="logo-text">ProMaker</span>
     </a>
+  );
+}
+
+function ThemeToggle() {
+  const [t, setT] = useState(() => (typeof document !== "undefined" && document.documentElement.dataset.theme) || "dark");
+  const flip = () => {
+    const n = t === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = n;
+    try { localStorage.setItem("pm-theme", n); } catch (e) { /* abaikan */ }
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = n === "light" ? "#f6f7f1" : "#07080c";
+    setT(n);
+  };
+  return (
+    <button className="theme-btn" onClick={flip} aria-label={t === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap"} title={t === "dark" ? "Mode terang" : "Mode gelap"}>
+      {t === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+    </button>
   );
 }
 
@@ -34,6 +51,7 @@ function Nav() {
           <a href="#cara-kerja" onClick={close}>Cara kerja</a>
           <a href="#faq" onClick={close}>FAQ</a>
         </nav>
+        <ThemeToggle />
         <button className="nav-toggle" aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -48,7 +66,7 @@ function MiniCv() {
     <div className="minicv">
       <div className="minicv-head">
         <svg viewBox="0 0 100 100" className="minicv-avatar" aria-hidden="true">
-          <defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE3E1" /><stop offset="1" stopColor="#FFC9CE" /></linearGradient></defs>
+          <defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2a3140" /><stop offset="1" stopColor="#151927" /></linearGradient></defs>
           <rect width="100" height="100" fill="url(#av)" />
           <ellipse cx="50" cy="104" rx="40" ry="32" fill="#2D2A85" />
           <rect x="44" y="58" width="12" height="16" fill="#E8B48F" />
@@ -83,17 +101,17 @@ function MiniCv() {
 function ClipAvatar() {
   return (
     <svg viewBox="0 0 100 120" className="clip-avatar" aria-hidden="true">
-      <ellipse cx="50" cy="128" rx="46" ry="34" fill="#f4666f" />
+      <ellipse cx="50" cy="128" rx="46" ry="34" fill="#c6f432" />
       <rect x="43" y="74" width="14" height="18" rx="4" fill="#E8B48F" />
-      <path d="M26 52a24 26 0 0 1 48 0" fill="none" stroke="#1f1d5c" strokeWidth="5" strokeLinecap="round" />
+      <path d="M26 52a24 26 0 0 1 48 0" fill="none" stroke="#0b0d14" strokeWidth="5" strokeLinecap="round" />
       <ellipse cx="50" cy="56" rx="19" ry="22" fill="#F3C6A3" />
-      <path d="M30 48a21 16 0 0 1 40 0q-8-7-20-7t-20 7z" fill="#1f1d5c" />
-      <rect x="20" y="48" width="8" height="18" rx="4" fill="#1f1d5c" />
-      <rect x="72" y="48" width="8" height="18" rx="4" fill="#1f1d5c" />
-      <path d="M74 64q0 16-22 18" fill="none" stroke="#1f1d5c" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="51" cy="82" r="3.2" fill="#1f1d5c" />
-      <path d="M40 54q3-3 6 0M54 54q3-3 6 0" stroke="#1f1d5c" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <circle cx="43" cy="59" r="1.7" fill="#1f1d5c" /><circle cx="57" cy="59" r="1.7" fill="#1f1d5c" />
+      <path d="M30 48a21 16 0 0 1 40 0q-8-7-20-7t-20 7z" fill="#0b0d14" />
+      <rect x="20" y="48" width="8" height="18" rx="4" fill="#0b0d14" />
+      <rect x="72" y="48" width="8" height="18" rx="4" fill="#0b0d14" />
+      <path d="M74 64q0 16-22 18" fill="none" stroke="#0b0d14" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="51" cy="82" r="3.2" fill="#0b0d14" />
+      <path d="M40 54q3-3 6 0M54 54q3-3 6 0" stroke="#0b0d14" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <circle cx="43" cy="59" r="1.7" fill="#0b0d14" /><circle cx="57" cy="59" r="1.7" fill="#0b0d14" />
       <ellipse className="clip-mouth" cx="50" cy="70" rx="4.2" ry="1.9" fill="#B8604A" />
     </svg>
   );
@@ -184,10 +202,10 @@ function CvScreen() {
             <div className="app-tabs"><i className="on">Data CV</i><i>Desain</i><i>Atur</i></div>
             <h6>Pilih template</h6>
             <div className="app-tpls">{[0, 1, 2, 3, 4, 5].map((n) => (
-              <div key={n} className={`app-tpl${n === 0 ? " on" : ""}`}><i style={{ background: n % 2 ? "#ffd9dc" : "#f4666f" }} /><u /><u /><u /></div>
+              <div key={n} className={`app-tpl${n === 0 ? " on" : ""}`}><i style={{ background: n % 2 ? "#2a2f40" : "#c6f432" }} /><u /><u /><u /></div>
             ))}</div>
             <h6>Warna tema</h6>
-            <div className="app-dots">{["#f4666f", "#2d2a85", "#ff9a62", "#14b8a6"].map((c) => <i key={c} style={{ background: c }} />)}</div>
+            <div className="app-dots">{["#c6f432", "#10131f", "#7c5cff", "#ff4d8d"].map((c) => <i key={c} style={{ background: c }} />)}</div>
           </div>
           <div className="app-prev"><MiniCv /></div>
         </div>
