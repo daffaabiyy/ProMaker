@@ -48,9 +48,9 @@ function MiniCv() {
     <div className="minicv">
       <div className="minicv-head">
         <svg viewBox="0 0 100 100" className="minicv-avatar" aria-hidden="true">
-          <defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E9DDFB" /><stop offset="1" stopColor="#FBD9EC" /></linearGradient></defs>
+          <defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE3E1" /><stop offset="1" stopColor="#FFC9CE" /></linearGradient></defs>
           <rect width="100" height="100" fill="url(#av)" />
-          <ellipse cx="50" cy="104" rx="40" ry="32" fill="#4C1D95" />
+          <ellipse cx="50" cy="104" rx="40" ry="32" fill="#2D2A85" />
           <rect x="44" y="58" width="12" height="16" fill="#E8B48F" />
           <ellipse cx="50" cy="40" rx="22" ry="26" fill="#2A1B4D" />
           <ellipse cx="50" cy="46" rx="18" ry="21" fill="#F3C6A3" />
@@ -104,10 +104,10 @@ function CvScreen() {
             <div className="app-tabs"><i className="on">Data CV</i><i>Desain</i><i>Atur</i></div>
             <h6>Pilih template</h6>
             <div className="app-tpls">{[0, 1, 2, 3, 4, 5].map((n) => (
-              <div key={n} className={`app-tpl${n === 0 ? " on" : ""}`}><i style={{ background: n % 2 ? "#e9ddfb" : "#7c3aed" }} /><u /><u /><u /></div>
+              <div key={n} className={`app-tpl${n === 0 ? " on" : ""}`}><i style={{ background: n % 2 ? "#ffd9dc" : "#f4666f" }} /><u /><u /><u /></div>
             ))}</div>
             <h6>Warna tema</h6>
-            <div className="app-dots">{["#7c3aed", "#6366f1", "#ec4899", "#14b8a6"].map((c) => <i key={c} style={{ background: c }} />)}</div>
+            <div className="app-dots">{["#f4666f", "#2d2a85", "#ff9a62", "#14b8a6"].map((c) => <i key={c} style={{ background: c }} />)}</div>
           </div>
           <div className="app-prev"><MiniCv /></div>
         </div>
