@@ -69,7 +69,7 @@ button { font-family: inherit; }
 [data-theme="dark"] .grad::after, :root:not([data-theme]) .grad::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .13em; background: #c6f432; opacity: .28; border-radius: 4px; }
 
 /* Hero */
-.hero { position: relative; padding: 56px 0 70px; }
+.hero { overflow-x: clip; position: relative; padding: 56px 0 70px; }
 .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--dots) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, var(--dots) 1px, transparent 1px) 0 0 / 56px 56px; -webkit-mask-image: radial-gradient(60% 70% at 70% 30%, #000 0%, transparent 75%); mask-image: radial-gradient(60% 70% at 70% 30%, #000 0%, transparent 75%); }
 .blob { display: none; position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
 .blob-a { width: 360px; height: 360px; background: rgba(198,244,50,.10); top: -140px; right: -100px; animation: float1 10s ease-in-out infinite; }
@@ -178,7 +178,7 @@ button { font-family: inherit; }
 @keyframes scan { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: .9; } 88% { opacity: .9; } 100% { transform: translateY(330px); opacity: 0; } }
 
 /* Bar statistik: kartu melayang, tanpa sambungan keras */
-.statband { padding: 0 0 20px; margin-top: -26px; position: relative; z-index: 2; }
+.statband { overflow-x: clip; padding: 0 0 20px; margin-top: -26px; position: relative; z-index: 2; }
 .stat-in { width: calc(100% - 56px); max-width: 1104px; display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 24px; align-items: center; padding: 26px 32px; background: var(--card); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); animation: swapin .55s cubic-bezier(.22,.8,.3,1) both; }
 .stat-lead { font: 700 17px/1.4 var(--head); color: var(--navy); }
 .stat { display: flex; align-items: center; gap: 14px; }
@@ -338,7 +338,9 @@ button { font-family: inherit; }
   .wrap { padding: 0 18px; }
   .btn, .btn-lg { width: 100%; }
   .stat-in, .cta-in { width: calc(100% - 36px); }
-  .stat-in { grid-template-columns: 1fr; }
+  .stat-in { grid-template-columns: minmax(0, 1fr); padding: 24px 22px; }
+  .stat-in > * { min-width: 0; }
+  .cta-in { padding: 34px 24px; }
   .tool { padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
