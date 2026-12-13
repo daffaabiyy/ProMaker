@@ -23,3 +23,7 @@
   .glare { display: none; }
 }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+/* Semua slide ditumpuk di tempat yang sama; hanya yang aktif terlihat. */
+.track { display: grid; }
+.track > .slide { grid-area: 1 / 1; }
+.slide:not(.on) { opacity: 0; }

@@ -181,6 +181,7 @@ function MiniClip() {
 const SW = 640, SH = 400;
 const CHIPS = {
   cv: [[FileCheck2, "ATS-Friendly"], [Sparkles, "Template Modern"], [Download, "Unduh PDF Instan"]],
+  scan: [[ScanFace, "Potong otomatis"], [FileDown, "Jadi PDF"], [ShieldCheck, "Data tetap di HP"]],
   soon: [[Clock, "Segera hadir"], [Layers, "Terhubung ke ProMaker"]],
 };
 
@@ -210,6 +211,24 @@ function CvScreen() {
           <div className="app-prev"><MiniCv /></div>
         </div>
       </div>
+    </div>
+  );
+}
+
+// Tampilan contoh ScanDoc untuk hero dan kartu tools.
+function MiniScan() {
+  return (
+    <div className="miniscan">
+      <div className="ms-phone">
+        <div className="ms-paper">
+          <b>SURAT JALAN</b>
+          <u /><u /><u /><u /><u />
+          <i className="c1" /><i className="c2" /><i className="c3" /><i className="c4" />
+          <span className="ms-line" />
+        </div>
+        <span className="ms-shutter" />
+      </div>
+      <ul className="ms-steps"><li>1. Foto</li><li>2. Rapikan</li><li>3. Kirim PDF</li></ul>
     </div>
   );
 }
@@ -277,7 +296,7 @@ function HeroShowcase({ i, prev, dir, go }) {
                 <div className="track">
                   {TOOLS.map((t, k) => (
                     <div className={`slide${k === i ? " on" : k === prev ? " off" : ""}`} key={t.id}>
-                      {t.status === "live" ? <CvScreen /> : <SoonScreen tool={t} />}
+                      {t.id === "cv" ? <CvScreen /> : t.id === "scan" ? <div className="app"><MiniScan /></div> : <SoonScreen tool={t} />}
                     </div>
                   ))}
                 </div>
@@ -360,7 +379,7 @@ function ToolCard({ tool, featured }) {
       </div>
     );
   }
-  const Icon = tool.status === "live" ? FileCheck2 : Film;
+  const Icon = tool.id === "cv" ? FileCheck2 : tool.id === "scan" ? ScanFace : Film;
   return (
     <a className={`tool tool-live${featured ? " featured" : ""}`} href={tool.url}>
       <div className="tool-main">
@@ -376,7 +395,7 @@ function ToolCard({ tool, featured }) {
       </div>
       {featured && (
         <div className={`tool-preview${tool.id === "clip" ? " clip" : ""}`} aria-hidden="true">
-          {tool.id === "clip" ? <MiniClip /> : <MiniCv />}
+          {tool.id === "clip" ? <MiniClip /> : tool.id === "scan" ? <MiniScan /> : <MiniCv />}
         </div>
       )}
     </a>
@@ -488,6 +507,7 @@ function Footer() {
           <a href="#cara-kerja">Cara kerja</a>
           <a href="#faq">FAQ</a>
           <a href={CV_URL}>CV Pro Maker</a>
+          <a href="https://scandokumen.vercel.app">ScanDoc</a>
           <a href="https://clippromaker.vercel.app">Clip Pro Maker</a>
         </div>
         <small>© {YEAR} ProMaker. Semua hak dilindungi.</small>
